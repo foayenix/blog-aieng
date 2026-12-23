@@ -1,5 +1,6 @@
 "use client"
 
+import { Suspense } from "react"
 import { useSearchParams } from "next/navigation"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
@@ -29,7 +30,16 @@ const errorMessages: Record<string, string> = {
   Default: "An unexpected error occurred. Please try again.",
 }
 
+// useSearchParams needs a Suspense boundary for this page to build.
 export default function AuthErrorPage() {
+  return (
+    <Suspense>
+      <AuthErrorContent />
+    </Suspense>
+  )
+}
+
+function AuthErrorContent() {
   const searchParams = useSearchParams()
   const error = searchParams.get("error") || "Default"
 

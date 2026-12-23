@@ -7,6 +7,10 @@ import { Badge } from "@/components/ui/badge"
 import { prisma } from "@/lib/prisma"
 import { formatDistanceToNow } from "date-fns"
 
+// Load articles on each visit. Without this the page is built once, needs a
+// database at build time, and never shows anything published afterwards.
+export const dynamic = "force-dynamic"
+
 async function getFeaturedArticles() {
   const articles = await prisma.article.findMany({
     where: {
